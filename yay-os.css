@@ -3364,3 +3364,23 @@ body.yh_chat #chatroom #chat-messages{-webkit-mask:linear-gradient(to bottom,tra
   #threads #search-phrase{min-width:0 !important}
   body.yh_chat #chatroom{height:calc(100dvh - 80px) !important}
 }
+
+/* ==========================================================
+   80 · Bell counter ring follows dark mode
+   The YayBadge colour font paints its ring from palette entry 0 (light page colour); swap it for the dark page colour.
+   ========================================================== */
+@font-palette-values --yay-badge-dark{font-family:"YayBadge";override-colors:0 #121110}
+:root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) #messaging li.notifications a,
+:root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) #messaging li.messages a{font-palette:--yay-badge-dark}
+
+/* ==========================================================
+   81 · Chat opens at the newest message
+   The forum's chat script scrolls the list to the bottom first and only then turns every
+   message's Markdown into HTML (links, images, line breaks). That makes the messages taller
+   after the scroll, so the view ended up 100–300px above the end. A proximity snap point on the last
+   message makes the browser re-snap to it after every layout change, and keeps following
+   new messages while you're at the bottom. Scrolling up stays free.
+   ========================================================== */
+body.yh_chat #chatroom #chat-messages{scroll-snap-type:y proximity;scroll-padding-bottom:12px}
+body.yh_chat #chatroom #chat-messages > :last-child{scroll-snap-align:end;scroll-margin-bottom:10px}
+@media (max-width:760px){ body.yh_chat #chatroom #chat-messages{scroll-padding-bottom:8px} }

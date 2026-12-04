@@ -8,6 +8,7 @@
 - Newest messages are visible straight away on desktop.
 - "Here now" is a small "● N here now" chip in the top-right corner of the chat. Hover or tap it to open the list of who's here. The count is computed in CSS.
 - The input box has a soft top shadow, and messages fade out at the top edge to show they scroll.
+- The chat opens at the newest message and keeps following new ones while you're at the bottom (snap point on the last message; the forum's script scrolls before it renders Markdown).
 - "0/2000 · Markdown supported" is a quiet line under the input box.
 - The Buddies strip is hidden on the chat page (the buddies button stays on phones).
 - On phones the chat runs edge to edge, without side margins or rounded corners.
@@ -27,3 +28,4 @@
 - The "{Yay OS}" label above page titles is gone.
 - Vimeo videos show at full post width in 16:9 instead of a 150px strip.
 - Both footer links use the same colour.
+- The ring around the bell's notification count is dark in dark mode.

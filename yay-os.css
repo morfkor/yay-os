@@ -3216,25 +3216,36 @@ footer#bottom{scroll-margin-top:calc(868px + 100vh - 120px)}
 /* no buddies strip here (the phone top-bar button stays) */
 @media (min-width:601px){ body.yh_chat #middle #buddy-list{display:none !important} }
 
-/* compact title so the whole chat fits the screen */
-body.yh_chat #main-title{margin-bottom:20px !important}
-body.yh_chat #main-title h3{font-size:clamp(36px,3.6vw,56px) !important}
+/* no page title: the chat gets the room */
+body.yh_chat #right-column{position:relative}
+body.yh_chat #right-column > #main-title{display:none !important}
 
-/* "Here now" = the Buddies card */
+/* "Here now": small count chip in the composer's info row; hover/tap opens the list */
 body.yh_chat #chat-online{
-  display:flex !important;flex-wrap:wrap;align-items:center;gap:8px 8px;margin:0 0 12px !important;
-  padding:14px 20px 14px 24px !important;border:0 !important;border-radius:24px !important;
-  background:var(--ai-yellow) !important;color:#111 !important;font:inherit !important;letter-spacing:0 !important}
-body.yh_chat #chat-online .chat-presence-label{font-size:0 !important;margin-right:10px;display:inline-flex;align-items:baseline;gap:12px}
-body.yh_chat #chat-online .chat-presence-label::before{content:"Here now";font:800 22px/1 var(--ai-f);letter-spacing:-.04em;color:#111}
-body.yh_chat #chat-online .chat-presence-pill{
-  display:inline-flex;align-items:center;height:32px;padding:0 12px !important;margin:0 !important;border:0 !important;border-radius:999px !important;
-  background:rgba(17,17,17,.08) !important;color:#111 !important;font:600 13px/1 var(--ai-f) !important;letter-spacing:0 !important;
+  position:absolute !important;right:16px;bottom:9px;z-index:20;counter-reset:here;
+  display:flex !important;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:6px;width:max-content;max-width:min(320px,calc(100% - 32px));
+  margin:0 !important;padding:0 !important;border:0 !important;border-radius:16px !important;background:none !important;box-shadow:none !important;
+  font:inherit !important;letter-spacing:0 !important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.yh_chat #chat-online .chat-presence-label{display:none !important}
+body.yh_chat #chat-online .chat-presence-pill{counter-increment:here;position:absolute;visibility:hidden;pointer-events:none;
+  display:inline-flex;align-items:center;height:30px;padding:0 12px !important;margin:0 !important;border:0 !important;border-radius:999px !important;
+  background:rgba(255,255,255,.1) !important;color:#fff !important;font:600 13px/1 var(--ai-f) !important;letter-spacing:0 !important;
   text-transform:none !important;text-decoration:none !important;transition:background-color .15s,color .15s}
-body.yh_chat #chat-online .chat-presence-pill:hover{background:#111 !important;color:#fff !important}
+body.yh_chat #chat-online .chat-presence-pill:hover{background:#fff !important;color:#111 !important}
+body.yh_chat #chat-online::after{
+  content:counter(here) " here now";order:99;margin-left:auto;display:inline-flex;align-items:center;height:28px;padding:0 12px 0 24px;border-radius:999px;
+  background:radial-gradient(circle at 13px 50%,#2fb36b 3.5px,transparent 4px),var(--ai-bg);
+  font:400 var(--fs-meta)/1 var(--ai-m);letter-spacing:.06em;text-transform:uppercase;color:var(--ai-text-2);white-space:nowrap;transition:background-color .15s,color .15s}
+body.yh_chat #chat-online:hover::after{color:var(--ai-text)}
+/* open: dark flyout growing upwards from the chip */
+body.yh_chat #chat-online:is(:hover,:focus-within){padding:14px 12px 12px !important;right:4px;bottom:-3px;
+  background:var(--ai-ink) !important;box-shadow:0 18px 40px -12px rgba(0,0,0,.35) !important;width:min(320px,calc(100% - 8px))}
+body.yh_chat #chat-online:is(:hover,:focus-within)::before{content:"Here now";flex:0 0 100%;padding:0 4px 4px;font:800 18px/1 var(--ai-f);letter-spacing:-.04em;color:#fff}
+body.yh_chat #chat-online:is(:hover,:focus-within) .chat-presence-pill{position:static;visibility:visible;pointer-events:auto}
+body.yh_chat #chat-online:is(:hover,:focus-within)::after{flex:0 0 auto;margin-top:6px;background:radial-gradient(circle at 13px 50%,#2fb36b 3.5px,transparent 4px),rgba(255,255,255,.1);color:#fff}
 
 /* chat window fills the rest of the screen; messages scroll inside it */
-body.yh_chat #chatroom{display:flex !important;flex-direction:column;height:calc(100dvh - var(--chat-top,300px));min-height:420px;box-sizing:border-box}
+body.yh_chat #chatroom{display:flex !important;flex-direction:column;height:calc(100dvh - var(--chat-top,168px));min-height:420px;box-sizing:border-box}
 body.yh_chat #chatroom #chat-messages{flex:1 1 auto;min-height:0;height:auto !important;max-height:none !important;overflow-y:auto;
   display:flex;flex-direction:column;gap:2px;padding:20px 20px 12px !important;overscroll-behavior:contain}
 body.yh_chat #chatroom #chat-input-area{flex:0 0 auto}
@@ -3270,21 +3281,14 @@ body.yh_chat .chat-content img,body.yh_chat .chat-content video{display:block;ma
 body.yh_chat .chat-content code{font:400 12.5px/1.4 var(--ai-m);background:rgba(127,127,127,.14);border-radius:6px;padding:1px 5px}
 
 /* composer: count + markdown hint as one quiet line under the field */
-body.yh_chat #chatroom #chat-input-info{justify-content:flex-start !important;gap:10px;margin:8px 0 0 18px !important;color:var(--ai-grey) !important}
+body.yh_chat #chatroom #chat-input-info{justify-content:flex-start !important;align-items:center;gap:10px;min-height:28px;margin:6px 140px 0 18px !important;color:var(--ai-grey) !important}
 body.yh_chat #chatroom #chat-input-info .chat-markdown-hint::before{content:"·";margin-right:10px}
 
 @media (max-width:760px){
   body.yh_chat .chat-message,body.yh_chat .chat-message.chat-own{max-width:88%}
   body.yh_chat #chatroom #chat-messages{padding:14px 12px 8px !important}
-  body.yh_chat #chat-online{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;padding:10px 12px 10px 18px !important;border-radius:20px !important}
-  body.yh_chat #chat-online::-webkit-scrollbar{display:none}
-  body.yh_chat #chat-online .chat-presence-label{flex:0 0 auto;margin-right:4px}
-  body.yh_chat #chat-online .chat-presence-label::before{font-size:18px}
-  body.yh_chat #chat-online .chat-presence-pill{flex:0 0 auto}
+  body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top-m,96px))}
 }
-:root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) body.yh_chat #chat-online,
-:root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) body.yh_chat #chat-online *{color:#111 !important}
-:root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) body.yh_chat #chat-online .chat-presence-pill:hover{color:#fff !important}
 
 /* ==========================================================
    74 · Footer: same colour for both links; stacked on phones

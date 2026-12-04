@@ -3331,3 +3331,10 @@ body.yh_chat #chatroom #chat-input-area{position:relative;z-index:2;background:i
 :root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) body.yh_chat #chatroom #chat-input-area{box-shadow:0 -14px 24px -16px rgba(0,0,0,.6) !important}
 /* messages fade out at the top edge = more to scroll */
 body.yh_chat #chatroom #chat-messages{-webkit-mask:linear-gradient(to bottom,transparent 0,#000 40px) !important;mask:linear-gradient(to bottom,transparent 0,#000 40px) !important}
+/* iOS zooms into any field under 16px on focus (that pushed Send off-screen) */
+@media (max-width:760px){
+  #chatroom #chat-input,textarea{font-size:16px !important}
+  /* "Here now" chip/flyout aligned to the screen edge, not the content column */
+  body.yh_chat #chat-online{right:calc(50% - 50vw + 12px) !important}
+  body.yh_chat #chat-online:is(:hover,:focus-within){right:calc(50% - 50vw) !important;max-width:calc(100vw - 24px) !important;width:min(320px,calc(100vw - 24px)) !important}
+}

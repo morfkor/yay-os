@@ -3172,7 +3172,7 @@ footer#bottom{scroll-margin-top:calc(868px + 100vh - 120px)}
    z-index:-1 layer, which iOS Safari drew underneath the category nav. Outer radius 28 − 10px border = 18px inner. */
 @media screen{
   #special-threads > li:nth-child(2){border-top:10px solid transparent !important;padding-top:8px !important;
-    background:var(--ai-ink) padding-box !important;border-radius:28px 28px 0 0 !important}
+    background:var(--ai-ink) padding-box !important;border-radius:18px 18px 0 0 / 28px 28px 0 0 !important}
   #special-threads > li:nth-child(2)::after{content:none !important;display:none !important}
 }
 
@@ -3182,4 +3182,22 @@ footer#bottom{scroll-margin-top:calc(868px + 100vh - 120px)}
   #special-threads::before{background:var(--ai-text) !important;
     -webkit-mask:url(https://cdn.jsdelivr.net/npm/pixelarticons@1.8.1/svg/menu.svg) center/22px no-repeat !important;
     mask:url(https://cdn.jsdelivr.net/npm/pixelarticons@1.8.1/svg/menu.svg) center/22px no-repeat !important}
+}
+
+/* 71 · bell + account dropdowns: same as the menu, the panel paints its own background (10px see-through
+   gap via a transparent top border) instead of a z-index:-1 layer that iOS Safari put under the category nav.
+   Radii 18 / 28 → inner corners exactly 18px round. */
+@media screen{
+  #messaging ul,#left-column .welcome ul{border-top:10px solid transparent !important;padding-top:8px !important;
+    background:var(--ai-ink) padding-box !important;border-radius:18px / 28px 28px 18px 18px !important}
+  #messaging ul::before,#left-column .welcome ul::before{content:none !important;display:none !important}
+}
+/* the bell's unread counter is positioned inside that panel: lift it by the 10px border */
+@media screen{
+  #messaging:not(:hover):not(:focus-within) li.notifications a,
+  #messaging:not(:hover):not(:focus-within) li.messages a{top:-73px !important}
+}
+@media (max-width:760px){
+  #messaging:not(:hover):not(:focus-within) li.notifications a,
+  #messaging:not(:hover):not(:focus-within) li.messages a{top:-65px !important}
 }

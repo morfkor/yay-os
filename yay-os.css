@@ -3310,3 +3310,14 @@ footer#bottom .footer-base a:hover,footer#bottom .footer-base a.footer-contact:h
   footer#bottom .footer-base>span:first-child{flex:0 0 100%;margin:0 0 4px !important}
   footer#bottom .footer-base a:first-of-type{margin-left:-14px}
 }
+
+/* ==========================================================
+   75 · Chat page as an app screen: no footer, composer on the bottom edge
+   ========================================================== */
+body.yh_chat footer#bottom{display:none !important}
+body.yh_chat #right-column{margin-bottom:0 !important}
+body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top,132px)) !important;min-height:360px;border-bottom-left-radius:0 !important;border-bottom-right-radius:0 !important}
+@media (max-width:760px){ body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top-m,84px)) !important} }
+@media (min-width:601px) and (max-width:760px){ body.yh_chat #chatroom{height:calc(100dvh - 180px) !important} }
+/* keep the composer clear of the iPhone home indicator */
+body.yh_chat #chatroom #chat-input-area{padding-bottom:max(16px,env(safe-area-inset-bottom)) !important}

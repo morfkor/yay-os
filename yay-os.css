@@ -3201,3 +3201,11 @@ footer#bottom{scroll-margin-top:calc(868px + 100vh - 120px)}
   #messaging:not(:hover):not(:focus-within) li.notifications a,
   #messaging:not(:hover):not(:focus-within) li.messages a{top:-65px !important}
 }
+
+/* 72 · avatar-only account button (≤1024): the forum gives the avatar 4px padding + a 4px right margin,
+   which pushed it right; strip both and centre it */
+@media (max-width:1024px){
+  #left-column .welcome{justify-content:center !important;padding:0 !important}
+  #left-column .welcome > a{justify-content:center;margin:0 !important;padding:0 !important}
+  #left-column .welcome .main_avatar{padding:0 !important;margin:0 !important;box-sizing:border-box}
+}

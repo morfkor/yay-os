@@ -3287,7 +3287,13 @@ body.yh_chat #chatroom #chat-input-info .chat-markdown-hint::before{content:"·"
 @media (max-width:760px){
   body.yh_chat .chat-message,body.yh_chat .chat-message.chat-own{max-width:88%}
   body.yh_chat #chatroom #chat-messages{padding:14px 12px 8px !important}
-  body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top-m,96px))}
+  /* full-bleed on phones: no side gutters, no rounded corners */
+  body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top-m,84px));width:100vw !important;max-width:none !important;
+    margin-left:calc(50% - 50vw) !important;margin-right:0 !important;border-radius:0 !important;border-left:0 !important;border-right:0 !important}
+  body.yh_chat #right-column{margin-bottom:0 !important}
+  body.yh_chat #chat-online{right:12px;top:12px}
+  body.yh_chat #chat-online:is(:hover,:focus-within){right:0;top:0;border-radius:0 0 0 16px !important}
+  body.yh_chat #chatroom #chat-input-area{padding-left:12px !important;padding-right:12px !important}
 }
 
 /* ==========================================================

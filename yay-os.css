@@ -3134,3 +3134,17 @@ footer#bottom{scroll-margin-top:calc(868px + 100vh - 120px)}
 #wrapper .thread .subject .end-link:hover,#wrapper .thread .subject .end-link.end-link-unread{box-shadow:none !important}
 @media (max-width:760px){ #wrapper .thread .subject .end-link{width:25px !important;height:20px !important} }
 @media (max-width:600px){ #wrapper .thread .subject .end-link,#wrapper #right-column > .thread .subject .end-link{width:25px !important;height:20px !important;top:0;vertical-align:-2px !important} }
+
+/* 67 · phones: Buddy badge = heart only, points = number only, so name · badge · points · +1 fit in one row */
+@media (max-width:600px){
+  #thread .comment .user-block .username.buddy::after{content:"" !important;width:26px !important;padding:0 !important;background-position:center !important;flex:0 0 26px}
+  #thread .comment .comment-points .current-points{font-family:"YayNoAlpha","Doto",var(--ai-f) !important}
+}
+
+/* 68 · iOS Safari shows page content in the status-bar strip above the viewport edge:
+   extend the frosted top bar 120px upwards (still sticky), so nothing shows through above it */
+@media (max-width:1024px){
+  #middle::before{top:-120px !important;margin-top:-136px !important}
+}
+@media (max-width:760px){ #middle::before{margin-top:-132px !important} }
+@media (max-width:600px){ #middle::before{margin-top:-132px !important} }

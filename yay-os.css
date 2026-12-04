@@ -347,6 +347,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--ai-signal)}
 }
 #chat-online *{color:#fff !important}
 #chat-online .chat-presence-label{color:var(--ai-yellow) !important}
+/* the forum paints pills with --color-surface (light grey) — never let that sit under white names */
+#chat-online .chat-presence-pill{background:rgba(255,255,255,.12) !important;color:#fff !important;border:0 !important}
+#chat-online .chat-presence-pill:hover{background:#fff !important;color:#111 !important}
 #chat-messages{border:0 !important;border-radius:var(--ai-r);background:var(--ai-paper) !important;padding:6px !important}
 .chat-message{border-radius:14px;border:0 !important;padding:8px 10px !important;margin:2px 0}
 .chat-message.chat-own{box-shadow:inset 3px 0 0 var(--ai-signal)}

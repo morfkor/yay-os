@@ -3288,7 +3288,9 @@ body.yh_chat #chatroom #chat-input-info .chat-markdown-hint::before{content:"·"
   body.yh_chat .chat-message,body.yh_chat .chat-message.chat-own{max-width:88%}
   body.yh_chat #chatroom #chat-messages{padding:14px 12px 8px !important}
   body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top-m,96px))}
+  body.yh_chat #chatroom #chat-input-info{white-space:nowrap;margin-right:132px !important}
 }
+@media (max-width:600px){ body.yh_chat #chatroom #chat-input-info .chat-markdown-hint{display:none !important} }
 
 /* ==========================================================
    74 · Footer: same colour for both links; stacked on phones

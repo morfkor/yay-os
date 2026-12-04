@@ -3034,8 +3034,8 @@ footer#bottom .footer-base span{color:var(--ai-text-2) !important}
 @media (min-width:761px){
   #special-threads::before{font:700 14px/1 var(--ai-f) !important;letter-spacing:-.005em !important;text-transform:none !important;
     justify-content:flex-start !important;padding:0 40px 0 56px !important;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 2h20v20H2V2zm2 2v4h4V4H4zm6 0v4h4V4h-4zm6 0v4h4V4h-4zm4 6h-4v4h4v-4zm0 6h-4v4h4v-4zm-6 4v-4h-4v4h4zm-6 0v-4H4v4h4zm-4-6h4v-4H4v4zm6-4v4h4v-4h-4z' fill='%23111111'/%3E%3C/svg%3E") 20px center/22px 22px no-repeat !important}
-  :root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) #special-threads::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 2h20v20H2V2zm2 2v4h4V4H4zm6 0v4h4V4h-4zm6 0v4h4V4h-4zm4 6h-4v4h4v-4zm0 6h-4v4h4v-4zm-6 4v-4h-4v4h4zm-6 0v-4H4v4h4zm-4-6h4v-4H4v4zm6-4v4h4v-4h-4z' fill='%23EEEAE4'/%3E%3C/svg%3E") !important}
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 6h16v2H4V6zm0 5h16v2H4v-2zm16 5H4v2h16v-2z' fill='%23111111'/%3E%3C/svg%3E") 20px center/22px 22px no-repeat !important}
+  :root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) #special-threads::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 6h16v2H4V6zm0 5h16v2H4v-2zm16 5H4v2h16v-2z' fill='%23EEEAE4'/%3E%3C/svg%3E") !important}
 }
 /* pinkie editor: library pinkies + frame thumbnails on light tiles, not the generic dark button */
 body.yh_pinkie_editor #wrapper #middle #right-column :is(.pe-base,.pe-frame){background:var(--ai-paper) !important;color:var(--ai-text) !important;
@@ -3175,8 +3175,11 @@ footer#bottom{scroll-margin-top:calc(868px + 100vh - 120px)}
     background:var(--ai-ink) padding-box !important;border-radius:28px 28px 0 0 !important}
   #special-threads > li:nth-child(2)::after{content:none !important;display:none !important}
 }
-/* phones: the grid icon is an image in fixed black; light version for dark mode */
+
+/* 70 · menu button icon on phones: a mask filled with the text colour (like every other icon), so it follows
+   light/dark automatically. Hamburger instead of grid; the desktop label uses the same glyph. */
 @media (max-width:760px){
-  :root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) #special-threads::before{
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 2h20v20H2V2zm2 2v4h4V4H4zm6 0v4h4V4h-4zm6 0v4h4V4h-4zm4 6h-4v4h4v-4zm0 6h-4v4h4v-4zm-6 4v-4h-4v4h4zm-6 0v-4H4v4h4zm-4-6h4v-4H4v4zm6-4v4h4v-4h-4z' fill='%23EEEAE4'/%3E%3C/svg%3E\") !important}
+  #special-threads::before{background:var(--ai-text) !important;
+    -webkit-mask:url(https://cdn.jsdelivr.net/npm/pixelarticons@1.8.1/svg/menu.svg) center/22px no-repeat !important;
+    mask:url(https://cdn.jsdelivr.net/npm/pixelarticons@1.8.1/svg/menu.svg) center/22px no-repeat !important}
 }

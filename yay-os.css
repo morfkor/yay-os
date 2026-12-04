@@ -3338,3 +3338,10 @@ body.yh_chat #chatroom #chat-messages{-webkit-mask:linear-gradient(to bottom,tra
   body.yh_chat #chat-online{right:calc(50% - 50vw + 12px) !important}
   body.yh_chat #chat-online:is(:hover,:focus-within){right:calc(50% - 50vw) !important;max-width:calc(100vw - 24px) !important;width:min(320px,calc(100vw - 24px)) !important}
 }
+
+/* ==========================================================
+   76 · Frosted top bar spans the full browser width
+   ========================================================== */
+@media (min-width:761px){
+  #middle::before{margin-left:calc(50% - 50vw) !important;margin-right:calc(50% - 50vw) !important;border-radius:0 !important}
+}

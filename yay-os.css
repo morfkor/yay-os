@@ -3034,8 +3034,8 @@ footer#bottom .footer-base span{color:var(--ai-text-2) !important}
 @media (min-width:761px){
   #special-threads::before{font:700 14px/1 var(--ai-f) !important;letter-spacing:-.005em !important;text-transform:none !important;
     justify-content:flex-start !important;padding:0 40px 0 56px !important;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 2h20v20H2V2zm2 2v4h4V4H4zm6 0v4h4V4h-4zm6 0v4h4V4h-4zm4 6h-4v4h4v-4zm0 6h-4v4h4v-4zm-6 4v-4h-4v4h4zm-6 0v-4H4v4h4zm-4-6h4v-4H4v4zm6-4v4h4v-4h-4z' fill='%23111111'/%3E%3C/svg%3E") 20px center/22px 22px no-repeat !important}
-  :root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) #special-threads::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 2h20v20H2V2zm2 2v4h4V4H4zm6 0v4h4V4h-4zm6 0v4h4V4h-4zm4 6h-4v4h4v-4zm0 6h-4v4h4v-4zm-6 4v-4h-4v4h4zm-6 0v-4H4v4h4zm-4-6h4v-4H4v4zm6-4v4h4v-4h-4z' fill='%23EEEAE4'/%3E%3C/svg%3E") !important}
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 6h16v2H4V6zm0 5h16v2H4v-2zm16 5H4v2h16v-2z' fill='%23111111'/%3E%3C/svg%3E") 20px center/22px 22px no-repeat !important}
+  :root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) #special-threads::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 6h16v2H4V6zm0 5h16v2H4v-2zm16 5H4v2h16v-2z' fill='%23EEEAE4'/%3E%3C/svg%3E") !important}
 }
 /* pinkie editor: library pinkies + frame thumbnails on light tiles, not the generic dark button */
 body.yh_pinkie_editor #wrapper #middle #right-column :is(.pe-base,.pe-frame){background:var(--ai-paper) !important;color:var(--ai-text) !important;
@@ -3134,3 +3134,225 @@ footer#bottom{scroll-margin-top:calc(868px + 100vh - 120px)}
 #wrapper .thread .subject .end-link:hover,#wrapper .thread .subject .end-link.end-link-unread{box-shadow:none !important}
 @media (max-width:760px){ #wrapper .thread .subject .end-link{width:25px !important;height:20px !important} }
 @media (max-width:600px){ #wrapper .thread .subject .end-link,#wrapper #right-column > .thread .subject .end-link{width:25px !important;height:20px !important;top:0;vertical-align:-2px !important} }
+
+/* 67 · phones: Buddy badge = heart only, points = number only, so name · badge · points · +1 fit in one row */
+@media (max-width:600px){
+  #thread .comment .user-block .username.buddy::after{content:"" !important;width:26px !important;padding:0 !important;background-position:center !important;flex:0 0 26px}
+  #thread .comment .comment-points .current-points{font-family:"YayNoAlpha","Doto",var(--ai-f) !important}
+}
+
+/* 68 · top bar
+   Phones (≤760px): the bar scrolls away with the page instead of sticking. iOS 26 Safari can't be made to
+   cover the strip behind the Dynamic Island from CSS, so nothing scrolls under a sticky bar there any more.
+   Desktop/tablet: slightly denser glass, and a soft shadow that fades in once the page is scrolled. */
+:root{--ai-glass:rgba(232,230,226,.93) !important;--ai-bar-shadow:0 10px 28px -8px rgba(17,17,17,.16)}
+:root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]){
+  --ai-glass:rgba(18,17,16,.9) !important;--ai-bar-shadow:0 10px 28px -6px rgba(0,0,0,.55)}
+@supports (animation-timeline:scroll()){
+  @keyframes aiBarShadow{from{box-shadow:0 0 0 0 transparent}to{box-shadow:var(--ai-bar-shadow)}}
+  #middle::before{animation:aiBarShadow linear both;animation-timeline:scroll(root);animation-range:0 64px}
+}
+@media (max-width:760px){
+  #middle::before{display:none !important}
+  #middle{position:relative}
+  #middle #header,#middle #search-title,#middle #buddy-list,#middle #special-threads,#middle #messaging,#middle #left-column .welcome{
+    position:relative !important;top:auto !important}
+}
+@media (max-width:600px){
+  /* overlays open where the bar is (top of the page), not pinned to the screen */
+  #middle #search-title{position:static !important}
+  #search-title:focus-within #search-box{position:absolute !important}
+  #search-title:focus-within .advanced-search-link{position:absolute !important}
+  /* an absolute grid child is placed in its grid area: span the whole bar row, sit 48px (bar + gap) below it */
+  #middle #buddy-list:is(:hover,:focus-within){position:absolute !important;grid-column:1 / -1 !important;grid-row:1 !important;
+    top:48px !important;left:0 !important;right:0 !important}
+}
+
+/* 69 · menu panel: the first visible row paints its own top (10px see-through gap + rounded top) instead of a
+   z-index:-1 layer, which iOS Safari drew underneath the category nav. Outer radius 28 − 10px border = 18px inner. */
+@media screen{
+  #special-threads > li:nth-child(2){border-top:10px solid transparent !important;padding-top:8px !important;
+    background:var(--ai-ink) padding-box !important;border-radius:18px 18px 0 0 / 28px 28px 0 0 !important}
+  #special-threads > li:nth-child(2)::after{content:none !important;display:none !important}
+}
+
+/* 70 · menu button icon on phones: a mask filled with the text colour (like every other icon), so it follows
+   light/dark automatically. Hamburger instead of grid; the desktop label uses the same glyph. */
+@media (max-width:760px){
+  #special-threads::before{background:var(--ai-text) !important;
+    -webkit-mask:url(https://cdn.jsdelivr.net/npm/pixelarticons@1.8.1/svg/menu.svg) center/22px no-repeat !important;
+    mask:url(https://cdn.jsdelivr.net/npm/pixelarticons@1.8.1/svg/menu.svg) center/22px no-repeat !important}
+}
+
+/* 71 · bell + account dropdowns: same as the menu, the panel paints its own background (10px see-through
+   gap via a transparent top border) instead of a z-index:-1 layer that iOS Safari put under the category nav.
+   Radii 18 / 28 → inner corners exactly 18px round. */
+@media screen{
+  #messaging ul,#left-column .welcome ul{border-top:10px solid transparent !important;padding-top:8px !important;
+    background:var(--ai-ink) padding-box !important;border-radius:18px / 28px 28px 18px 18px !important}
+  #messaging ul::before,#left-column .welcome ul::before{content:none !important;display:none !important}
+}
+/* the bell's unread counter is positioned inside that panel: lift it by the 10px border */
+@media screen{
+  #messaging:not(:hover):not(:focus-within) li.notifications a,
+  #messaging:not(:hover):not(:focus-within) li.messages a{top:-73px !important}
+}
+@media (max-width:760px){
+  #messaging:not(:hover):not(:focus-within) li.notifications a,
+  #messaging:not(:hover):not(:focus-within) li.messages a{top:-65px !important}
+}
+
+/* 72 · avatar-only account button (≤1024): the forum gives the avatar 4px padding + a 4px right margin,
+   which pushed it right; strip both and centre it */
+@media (max-width:1024px){
+  #left-column .welcome{justify-content:center !important;padding:0 !important}
+  #left-column .welcome > a{justify-content:center;margin:0 !important;padding:0 !important}
+  #left-column .welcome .main_avatar{padding:0 !important;margin:0 !important;box-sizing:border-box}
+}
+
+/* ==========================================================
+   73 · Chat page (/chat)
+   ========================================================== */
+/* no buddies strip here (the phone top-bar button stays) */
+@media (min-width:601px){ body.yh_chat #middle #buddy-list{display:none !important} }
+
+/* no page title: the chat gets the room */
+body.yh_chat #right-column{position:relative;padding-bottom:0 !important;margin-bottom:24px !important}
+body.yh_chat #right-column > #main-title{display:none !important}
+
+/* "Here now": small count chip top right of the chat; hover/tap opens the list */
+body.yh_chat #chat-online{
+  position:absolute !important;right:16px;top:16px;z-index:20;counter-reset:here;
+  display:flex !important;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:6px;width:max-content;max-width:min(320px,calc(100% - 32px));
+  margin:0 !important;padding:0 !important;border:0 !important;border-radius:16px !important;background:none !important;box-shadow:none !important;
+  font:inherit !important;letter-spacing:0 !important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.yh_chat #chat-online .chat-presence-label{display:none !important}
+body.yh_chat #chat-online .chat-presence-pill{counter-increment:here;position:absolute;visibility:hidden;pointer-events:none;
+  display:inline-flex;align-items:center;height:30px;padding:0 12px !important;margin:0 !important;border:0 !important;border-radius:999px !important;
+  background:rgba(255,255,255,.1) !important;color:#fff !important;font:600 13px/1 var(--ai-f) !important;letter-spacing:0 !important;
+  text-transform:none !important;text-decoration:none !important;transition:background-color .15s,color .15s}
+body.yh_chat #chat-online .chat-presence-pill:hover{background:#fff !important;color:#111 !important}
+body.yh_chat #chat-online::after{
+  content:counter(here) " here now";order:-1;margin-left:auto;box-shadow:0 6px 16px -8px rgba(0,0,0,.25);display:inline-flex;align-items:center;height:28px;padding:0 12px 0 24px;border-radius:999px;
+  background:radial-gradient(circle at 13px 50%,#2fb36b 3.5px,transparent 4px),var(--ai-bg);
+  font:400 var(--fs-meta)/1 var(--ai-m);letter-spacing:.06em;text-transform:uppercase;color:var(--ai-text-2);white-space:nowrap;transition:background-color .15s,color .15s}
+body.yh_chat #chat-online:hover::after{color:var(--ai-text)}
+/* open: dark flyout growing downwards from the chip */
+body.yh_chat #chat-online:is(:hover,:focus-within){padding:12px !important;right:4px;top:4px;
+  background:var(--ai-ink) !important;box-shadow:0 18px 40px -12px rgba(0,0,0,.35) !important;width:min(320px,calc(100% - 8px))}
+body.yh_chat #chat-online:is(:hover,:focus-within)::before{content:"Here now";order:-2;flex:1 0 calc(100% - 150px);padding:0 4px;font:800 18px/1 var(--ai-f);letter-spacing:-.04em;color:#fff}
+body.yh_chat #chat-online:is(:hover,:focus-within) .chat-presence-pill{position:static;visibility:visible;pointer-events:auto}
+body.yh_chat #chat-online:is(:hover,:focus-within)::after{flex:0 0 auto;box-shadow:none;background:radial-gradient(circle at 13px 50%,#2fb36b 3.5px,transparent 4px),rgba(255,255,255,.1);color:#fff}
+
+/* chat window fills the rest of the screen; messages scroll inside it */
+body.yh_chat #chatroom{display:flex !important;flex-direction:column;height:calc(100dvh - var(--chat-top,168px));min-height:420px;box-sizing:border-box}
+body.yh_chat #chatroom #chat-messages{flex:1 1 auto;min-height:0;height:auto !important;max-height:none !important;overflow-y:auto;
+  display:flex;flex-direction:column;gap:2px;padding:20px 20px 12px !important;overscroll-behavior:contain}
+body.yh_chat #chatroom #chat-input-area{flex:0 0 auto}
+body.yh_chat #chat-load-more{align-self:center;margin:0 0 12px !important;padding:0 !important;border:0 !important;background:none !important}
+body.yh_chat #chat-load-more a{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:var(--ai-bg);
+  color:var(--ai-text-2) !important;font:400 var(--fs-meta)/1 var(--ai-m) !important;letter-spacing:.06em;text-transform:uppercase;text-decoration:none !important}
+body.yh_chat #chat-load-more a:hover{background:var(--ai-text) !important;color:var(--ai-bg) !important}
+
+/* messages: bubbles, others left with avatar, mine right in blue */
+body.yh_chat .chat-message,body.yh_chat .chat-message.chat-own{
+  display:flex !important;align-items:flex-end;gap:10px;max-width:min(78%,640px);margin:0 0 10px !important;padding:0 !important;
+  background:none !important;border:0 !important;border-radius:0 !important;box-shadow:none !important}
+body.yh_chat .chat-message.chat-own{align-self:flex-end;flex-direction:row-reverse}
+body.yh_chat .chat-avatar{flex:0 0 32px;width:32px !important;height:32px !important;margin:0 !important;border-radius:10px !important;
+  background-size:cover !important;background-position:center !important;background-color:var(--ai-bg) !important;image-rendering:pixelated}
+body.yh_chat .chat-message.chat-own .chat-avatar{display:none !important}
+body.yh_chat .chat-body{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;margin:0 !important;padding:0 !important}
+body.yh_chat .chat-own .chat-body{align-items:flex-end}
+body.yh_chat .chat-meta{display:flex;align-items:baseline;gap:8px;margin:0 4px !important;padding:0 !important}
+body.yh_chat .chat-meta .chat-username{font:700 13px/1.2 var(--ai-f) !important;letter-spacing:-.01em !important;color:var(--ai-text) !important;text-decoration:none !important}
+body.yh_chat .chat-meta .chat-username:hover{color:var(--ai-signal) !important}
+body.yh_chat .chat-meta .chat-time{font:400 10px/1.2 var(--ai-m) !important;letter-spacing:.04em;color:var(--ai-grey) !important}
+body.yh_chat .chat-own .chat-meta .chat-username{display:none !important}
+body.yh_chat .chat-content{
+  max-width:100%;box-sizing:border-box;padding:10px 14px !important;margin:0 !important;border-radius:18px 18px 18px 6px;
+  background:var(--ai-hi) !important;color:var(--ai-text) !important;font:400 15px/1.45 var(--ai-f) !important;overflow-wrap:anywhere}
+body.yh_chat .chat-own .chat-content{border-radius:18px 18px 6px 18px;background:var(--ai-cobalt) !important;color:#fff !important}
+body.yh_chat .chat-content p{margin:0 0 6px !important}
+body.yh_chat .chat-content p:last-child{margin-bottom:0 !important}
+body.yh_chat .chat-content a{color:inherit !important;text-decoration:underline;text-underline-offset:2px}
+body.yh_chat .chat-own .chat-content a{text-decoration-color:rgba(255,255,255,.6)}
+body.yh_chat .chat-content img,body.yh_chat .chat-content video{display:block;max-width:100%;max-height:320px;width:auto;height:auto;border-radius:12px;margin:4px 0}
+body.yh_chat .chat-content code{font:400 12.5px/1.4 var(--ai-m);background:rgba(127,127,127,.14);border-radius:6px;padding:1px 5px}
+
+/* composer: count + markdown hint as one quiet line under the field */
+body.yh_chat #chatroom #chat-input-info{justify-content:flex-start !important;align-items:center;gap:10px;min-height:28px;margin:8px 0 0 18px !important;color:var(--ai-grey) !important}
+body.yh_chat #chatroom #chat-input-info .chat-markdown-hint::before{content:"·";margin-right:10px}
+
+@media (max-width:760px){
+  body.yh_chat .chat-message,body.yh_chat .chat-message.chat-own{max-width:88%}
+  body.yh_chat #chatroom #chat-messages{padding:14px 12px 8px !important}
+  /* full-bleed on phones: no side gutters, no rounded corners */
+  body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top-m,84px));width:100vw !important;max-width:none !important;
+    margin-left:calc(50% - 50vw) !important;margin-right:0 !important;border-radius:0 !important;border-left:0 !important;border-right:0 !important}
+  body.yh_chat #wrapper #right-column{margin-bottom:0 !important;overflow:visible !important}
+  body.yh_chat #chat-online{right:12px;top:12px}
+  body.yh_chat #chat-online:is(:hover,:focus-within){right:0;top:0;border-radius:0 0 0 16px !important}
+  body.yh_chat #chatroom #chat-input-area{padding-left:12px !important;padding-right:12px !important}
+}
+@media (min-width:601px) and (max-width:760px){
+  body.yh_chat #chatroom{height:calc(100dvh - 180px)}
+}
+
+/* ==========================================================
+   74 · Footer: same colour for both links; stacked on phones
+   ========================================================== */
+footer#bottom .footer-base a,footer#bottom .footer-base a.footer-contact{color:var(--ai-text-2) !important}
+footer#bottom .footer-base a:hover,footer#bottom .footer-base a.footer-contact:hover{color:var(--ai-text) !important}
+@media (max-width:760px){
+  footer#bottom .footer-inner{flex-direction:column;align-items:flex-start !important;gap:12px !important}
+  footer#bottom .footer-base{flex:0 0 auto;width:100%;gap:0 !important}
+  footer#bottom .footer-base>span:first-child{flex:0 0 100%;margin:0 0 4px !important}
+  footer#bottom .footer-base a:first-of-type{margin-left:-14px}
+}
+
+/* ==========================================================
+   75 · Chat page as an app screen: no footer, composer on the bottom edge
+   ========================================================== */
+body.yh_chat footer#bottom{display:none !important}
+body.yh_chat #right-column{margin-bottom:0 !important}
+body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top,100px)) !important;min-height:360px;border-bottom-left-radius:0 !important;border-bottom-right-radius:0 !important}
+@media (min-width:761px) and (max-width:1024px){ body.yh_chat #chatroom{height:calc(100dvh - 96px) !important} }
+@media (max-width:760px){ body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top-m,72px)) !important} }
+@media (min-width:601px) and (max-width:760px){ body.yh_chat #chatroom{height:calc(100dvh - 144px) !important} }
+/* keep the composer clear of the iPhone home indicator */
+body.yh_chat #chatroom #chat-input-area{padding-bottom:max(16px,env(safe-area-inset-bottom)) !important}
+/* tighter gap under the top bar */
+body.yh_chat #wrapper #right-column{margin-top:12px !important}
+@media (max-width:760px){ body.yh_chat #wrapper #right-column{margin-top:8px !important} }
+/* composer lifts off the messages with a soft upward shadow */
+body.yh_chat #chatroom #chat-input-area{position:relative;z-index:2;background:inherit !important;
+  box-shadow:0 -14px 24px -18px rgba(17,17,17,.22) !important;padding-top:14px !important}
+:root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) body.yh_chat #chatroom #chat-input-area{box-shadow:0 -14px 24px -16px rgba(0,0,0,.6) !important}
+/* messages fade out at the top edge = more to scroll */
+body.yh_chat #chatroom #chat-messages{-webkit-mask:linear-gradient(to bottom,transparent 0,#000 40px) !important;mask:linear-gradient(to bottom,transparent 0,#000 40px) !important}
+/* iOS zooms into any field under 16px on focus (that pushed Send off-screen) */
+@media (max-width:760px){
+  #chatroom #chat-input,textarea{font-size:16px !important}
+  /* "Here now" chip/flyout aligned to the screen edge, not the content column */
+  body.yh_chat #chat-online{right:calc(50% - 50vw + 12px) !important}
+  body.yh_chat #chat-online:is(:hover,:focus-within){right:calc(50% - 50vw) !important;max-width:calc(100vw - 24px) !important;width:min(320px,calc(100vw - 24px)) !important}
+}
+
+/* ==========================================================
+   76 · Frosted top bar spans the full browser width
+   ========================================================== */
+@media (min-width:761px){
+  #middle::before{margin-left:calc(50% - 50vw) !important;margin-right:calc(50% - 50vw) !important;border-radius:0 !important}
+}
+
+/* ==========================================================
+   77 · No "{Yay OS}" eyebrow above page titles
+   ========================================================== */
+#main-title h3::before{content:none !important;display:none !important}
+
+/* ==========================================================
+   78 · Vimeo (and other wrapped) embeds: 16:9 instead of the 150px iframe default
+   ========================================================== */
+.embed-wrapper{padding:0 !important;height:auto !important;max-width:100%}
+.embed-wrapper iframe{display:block;width:100% !important;height:auto !important;aspect-ratio:16/9;position:static !important}

@@ -3316,9 +3316,18 @@ footer#bottom .footer-base a:hover,footer#bottom .footer-base a.footer-contact:h
    ========================================================== */
 body.yh_chat footer#bottom{display:none !important}
 body.yh_chat #right-column{margin-bottom:0 !important}
-body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top,132px)) !important;min-height:360px;border-bottom-left-radius:0 !important;border-bottom-right-radius:0 !important}
-@media (min-width:761px) and (max-width:1024px){ body.yh_chat #chatroom{height:calc(100dvh - 128px) !important} }
-@media (max-width:760px){ body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top-m,84px)) !important} }
-@media (min-width:601px) and (max-width:760px){ body.yh_chat #chatroom{height:calc(100dvh - 180px) !important} }
+body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top,100px)) !important;min-height:360px;border-bottom-left-radius:0 !important;border-bottom-right-radius:0 !important}
+@media (min-width:761px) and (max-width:1024px){ body.yh_chat #chatroom{height:calc(100dvh - 96px) !important} }
+@media (max-width:760px){ body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top-m,72px)) !important} }
+@media (min-width:601px) and (max-width:760px){ body.yh_chat #chatroom{height:calc(100dvh - 148px) !important} }
 /* keep the composer clear of the iPhone home indicator */
 body.yh_chat #chatroom #chat-input-area{padding-bottom:max(16px,env(safe-area-inset-bottom)) !important}
+/* tighter gap under the top bar */
+body.yh_chat #wrapper #right-column{margin-top:12px !important}
+@media (max-width:760px){ body.yh_chat #wrapper #right-column{margin-top:8px !important} }
+/* composer lifts off the messages with a soft upward shadow */
+body.yh_chat #chatroom #chat-input-area{position:relative;z-index:2;background:inherit !important;
+  box-shadow:0 -14px 24px -18px rgba(17,17,17,.22) !important;padding-top:14px !important}
+:root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) body.yh_chat #chatroom #chat-input-area{box-shadow:0 -14px 24px -16px rgba(0,0,0,.6) !important}
+/* messages fade out at the top edge = more to scroll */
+body.yh_chat #chatroom #chat-messages{-webkit-mask:linear-gradient(to bottom,transparent 0,#000 40px) !important;mask:linear-gradient(to bottom,transparent 0,#000 40px) !important}

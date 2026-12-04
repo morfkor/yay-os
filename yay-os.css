@@ -3227,7 +3227,6 @@ body.yh_chat #chat-online{
   background:var(--ai-yellow) !important;color:#111 !important;font:inherit !important;letter-spacing:0 !important}
 body.yh_chat #chat-online .chat-presence-label{font-size:0 !important;margin-right:10px;display:inline-flex;align-items:baseline;gap:12px}
 body.yh_chat #chat-online .chat-presence-label::before{content:"Here now";font:800 22px/1 var(--ai-f);letter-spacing:-.04em;color:#111}
-body.yh_chat #chat-online .chat-presence-label::after{content:"Online in chat";font:400 var(--fs-meta)/1 var(--ai-m);letter-spacing:.06em;text-transform:uppercase;color:#111}
 body.yh_chat #chat-online .chat-presence-pill{
   display:inline-flex;align-items:center;height:32px;padding:0 12px !important;margin:0 !important;border:0 !important;border-radius:999px !important;
   background:rgba(17,17,17,.08) !important;color:#111 !important;font:600 13px/1 var(--ai-f) !important;letter-spacing:0 !important;
@@ -3281,9 +3280,20 @@ body.yh_chat #chatroom #chat-input-info .chat-markdown-hint::before{content:"·"
   body.yh_chat #chat-online::-webkit-scrollbar{display:none}
   body.yh_chat #chat-online .chat-presence-label{flex:0 0 auto;margin-right:4px}
   body.yh_chat #chat-online .chat-presence-label::before{font-size:18px}
-  body.yh_chat #chat-online .chat-presence-label::after{display:none}
   body.yh_chat #chat-online .chat-presence-pill{flex:0 0 auto}
 }
 :root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) body.yh_chat #chat-online,
 :root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) body.yh_chat #chat-online *{color:#111 !important}
 :root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) body.yh_chat #chat-online .chat-presence-pill:hover{color:#fff !important}
+
+/* ==========================================================
+   74 · Footer: same colour for both links; stacked on phones
+   ========================================================== */
+footer#bottom .footer-base a,footer#bottom .footer-base a.footer-contact{color:var(--ai-text-2) !important}
+footer#bottom .footer-base a:hover,footer#bottom .footer-base a.footer-contact:hover{color:var(--ai-text) !important}
+@media (max-width:760px){
+  footer#bottom .footer-inner{flex-direction:column;align-items:flex-start !important;gap:12px !important}
+  footer#bottom .footer-base{flex:0 0 auto;width:100%;gap:0 !important}
+  footer#bottom .footer-base>span:first-child{flex:0 0 100%;margin:0 0 4px !important}
+  footer#bottom .footer-base a:first-of-type{margin-left:-14px}
+}

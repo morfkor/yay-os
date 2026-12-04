@@ -3141,10 +3141,12 @@ footer#bottom{scroll-margin-top:calc(868px + 100vh - 120px)}
   #thread .comment .comment-points .current-points{font-family:"YayNoAlpha","Doto",var(--ai-f) !important}
 }
 
-/* 68 · iOS Safari shows page content in the status-bar strip above the viewport edge:
-   extend the frosted top bar 120px upwards (still sticky), so nothing shows through above it */
+/* 68 · iOS 26 Safari tints the status-bar strip from a position:fixed element touching the top edge
+   (theme-color is ignored, a sticky bar doesn't count). A fixed layer in the bar colour, sitting under
+   the frosted bar, gives Safari that colour, so posts no longer show through behind the Dynamic Island. */
 @media (max-width:1024px){
-  #middle::before{top:-120px !important;margin-top:-136px !important}
+  body::before{content:"";position:fixed;top:0;left:0;right:0;height:94px;z-index:39;pointer-events:none;
+    background-color:var(--ai-glass)}
 }
-@media (max-width:760px){ #middle::before{margin-top:-132px !important} }
-@media (max-width:600px){ #middle::before{margin-top:-132px !important} }
+@media (max-width:760px){ body::before{height:80px} }
+@media (max-width:600px){ body::before{height:74px} }

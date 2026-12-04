@@ -3167,3 +3167,16 @@ footer#bottom{scroll-margin-top:calc(868px + 100vh - 120px)}
   #middle #buddy-list:is(:hover,:focus-within){position:absolute !important;grid-column:1 / -1 !important;grid-row:1 !important;
     top:48px !important;left:0 !important;right:0 !important}
 }
+
+/* 69 · menu panel: the first visible row paints its own top (10px see-through gap + rounded top) instead of a
+   z-index:-1 layer, which iOS Safari drew underneath the category nav. Outer radius 28 − 10px border = 18px inner. */
+@media screen{
+  #special-threads > li:nth-child(2){border-top:10px solid transparent !important;padding-top:8px !important;
+    background:var(--ai-ink) padding-box !important;border-radius:28px 28px 0 0 !important}
+  #special-threads > li:nth-child(2)::after{content:none !important;display:none !important}
+}
+/* phones: the grid icon is an image in fixed black; light version for dark mode */
+@media (max-width:760px){
+  :root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]) #special-threads::before{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 2h20v20H2V2zm2 2v4h4V4H4zm6 0v4h4V4h-4zm6 0v4h4V4h-4zm4 6h-4v4h4v-4zm0 6h-4v4h4v-4zm-6 4v-4h-4v4h4zm-6 0v-4H4v4h4zm-4-6h4v-4H4v4zm6-4v4h4v-4h-4z' fill='%23EEEAE4'/%3E%3C/svg%3E\") !important}
+}

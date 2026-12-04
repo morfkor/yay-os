@@ -3362,4 +3362,5 @@ body.yh_chat #chatroom #chat-messages{-webkit-mask:linear-gradient(to bottom,tra
   #middle #search-title{margin:0 0 0 8px !important;height:48px !important;align-self:start;min-width:0}
   #threads #search-box{min-width:0}
   #threads #search-phrase{min-width:0 !important}
+  body.yh_chat #chatroom{height:calc(100dvh - 80px) !important}
 }

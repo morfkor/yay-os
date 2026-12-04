@@ -3345,3 +3345,8 @@ body.yh_chat #chatroom #chat-messages{-webkit-mask:linear-gradient(to bottom,tra
 @media (min-width:761px){
   #middle::before{margin-left:calc(50% - 50vw) !important;margin-right:calc(50% - 50vw) !important;border-radius:0 !important}
 }
+
+/* ==========================================================
+   77 · No "{Yay OS}" eyebrow above page titles
+   ========================================================== */
+#main-title h3::before{content:none !important;display:none !important}

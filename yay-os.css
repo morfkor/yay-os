@@ -3295,9 +3295,6 @@ body.yh_chat #chatroom #chat-input-info .chat-markdown-hint::before{content:"·"
   body.yh_chat #chat-online:is(:hover,:focus-within){right:0;top:0;border-radius:0 0 0 16px !important}
   body.yh_chat #chatroom #chat-input-area{padding-left:12px !important;padding-right:12px !important}
 }
-@media (min-width:601px) and (max-width:760px){
-  body.yh_chat #chatroom{height:calc(100dvh - 180px)}
-}
 
 /* ==========================================================
    74 · Footer: same colour for both links; stacked on phones
@@ -3319,7 +3316,6 @@ body.yh_chat #right-column{margin-bottom:0 !important}
 body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top,100px)) !important;min-height:360px;border-bottom-left-radius:0 !important;border-bottom-right-radius:0 !important}
 @media (min-width:761px) and (max-width:1024px){ body.yh_chat #chatroom{height:calc(100dvh - 96px) !important} }
 @media (max-width:760px){ body.yh_chat #chatroom{height:calc(100dvh - var(--chat-top-m,72px)) !important} }
-@media (min-width:601px) and (max-width:760px){ body.yh_chat #chatroom{height:calc(100dvh - 144px) !important} }
 /* keep the composer clear of the iPhone home indicator */
 body.yh_chat #chatroom #chat-input-area{padding-bottom:max(16px,env(safe-area-inset-bottom)) !important}
 /* tighter gap under the top bar */
@@ -3356,3 +3352,15 @@ body.yh_chat #chatroom #chat-messages{-webkit-mask:linear-gradient(to bottom,tra
    ========================================================== */
 .embed-wrapper{padding:0 !important;height:auto !important;max-width:100%}
 .embed-wrapper iframe{display:block;width:100% !important;height:auto !important;aspect-ratio:16/9;position:static !important}
+
+/* ==========================================================
+   79 · 601–760px: search stays an input in the bar row (≤600 it becomes the icon button)
+   ========================================================== */
+@media (min-width:601px) and (max-width:760px){
+  #middle{grid-template-areas:"logo search views inbox user" "nav nav nav nav nav" "main main main main main" "buddy buddy buddy buddy buddy" !important}
+  body.yh_home #middle{grid-template-areas:"logo search views inbox user" "nav nav nav nav nav" "buddy buddy buddy buddy buddy" "main main main main main" !important}
+  #middle #search-title{margin:0 0 0 8px !important;height:48px !important;align-self:start;min-width:0}
+  #threads #search-box{min-width:0}
+  #threads #search-phrase{min-width:0 !important}
+  body.yh_chat #chatroom{height:calc(100dvh - 80px) !important}
+}

@@ -13,6 +13,7 @@
 - On phones the chat runs edge to edge, without side margins or rounded corners.
 
 ### Mobile
+- Between 601 and 760px the search field stays a full input in the top bar row instead of taking its own full-width row (at 600px and below it is still the icon button).
 - Text fields use 16px text, so iPhone Safari no longer zooms in when you tap one (that pushed the Send button off-screen).
 - The top bar scrolls with the page on phones instead of sticking (iOS 26 Safari can't tint the status bar for a sticky bar).
 - Menu, bell and account dropdowns open on top of the content instead of behind the categories (iOS Safari layering fix).

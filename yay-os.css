@@ -3295,6 +3295,9 @@ body.yh_chat #chatroom #chat-input-info .chat-markdown-hint::before{content:"·"
   body.yh_chat #chat-online:is(:hover,:focus-within){right:0;top:0;border-radius:0 0 0 16px !important}
   body.yh_chat #chatroom #chat-input-area{padding-left:12px !important;padding-right:12px !important}
 }
+@media (min-width:601px) and (max-width:760px){
+  body.yh_chat #chatroom{height:calc(100dvh - 180px)}
+}
 
 /* ==========================================================
    74 · Footer: same colour for both links; stacked on phones

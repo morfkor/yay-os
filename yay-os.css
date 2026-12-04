@@ -3375,11 +3375,12 @@ body.yh_chat #chatroom #chat-messages{-webkit-mask:linear-gradient(to bottom,tra
 
 /* ==========================================================
    81 · Chat opens at the newest message
-   The forum scrolls the list to the bottom as soon as the page is ready, but the theme
-   (imported from GitHub), web fonts and images arrive a moment later and make the messages
-   taller, so the view ended up ~100px above the end. A proximity snap point on the last
+   The forum's chat script scrolls the list to the bottom first and only then turns every
+   message's Markdown into HTML (links, images, line breaks). That makes the messages taller
+   after the scroll, so the view ended up 100–300px above the end. A proximity snap point on the last
    message makes the browser re-snap to it after every layout change, and keeps following
    new messages while you're at the bottom. Scrolling up stays free.
    ========================================================== */
 body.yh_chat #chatroom #chat-messages{scroll-snap-type:y proximity;scroll-padding-bottom:12px}
-body.yh_chat #chatroom #chat-messages > :last-child{scroll-snap-align:end}
+body.yh_chat #chatroom #chat-messages > :last-child{scroll-snap-align:end;scroll-margin-bottom:10px}
+@media (max-width:760px){ body.yh_chat #chatroom #chat-messages{scroll-padding-bottom:8px} }

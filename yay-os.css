@@ -3141,12 +3141,17 @@ footer#bottom{scroll-margin-top:calc(868px + 100vh - 120px)}
   #thread .comment .comment-points .current-points{font-family:"YayNoAlpha","Doto",var(--ai-f) !important}
 }
 
-/* 68 · iOS 26 Safari tints the status-bar strip from a position:fixed element touching the top edge
-   (theme-color is ignored, a sticky bar doesn't count). A fixed layer in the bar colour, sitting under
-   the frosted bar, gives Safari that colour, so posts no longer show through behind the Dynamic Island. */
+/* 68 · iOS 26 Safari colours the status-bar strip (Dynamic Island) from a real position:fixed element
+   touching the top edge; theme-color, sticky bars and pseudo-elements don't count. The forum's unused
+   mobile titlebar (#drawer-title, on every page) is re-used as that element: empty, fixed, bar colour,
+   below the frosted bar and click-through. */
 @media (max-width:1024px){
-  body::before{content:"";position:fixed;top:0;left:0;right:0;height:94px;z-index:39;pointer-events:none;
-    background-color:var(--ai-glass)}
+  #left-column #drawer-title{
+    display:block !important;visibility:visible !important;position:fixed !important;top:0 !important;left:0 !important;right:0 !important;
+    width:auto !important;height:94px !important;min-height:0 !important;margin:0 !important;padding:0 !important;
+    border:0 !important;border-radius:0 !important;box-shadow:none !important;overflow:hidden !important;
+    background:var(--ai-glass) !important;z-index:39 !important;pointer-events:none !important;opacity:1 !important;transform:none !important}
+  #left-column #drawer-title > *{visibility:hidden !important}
 }
-@media (max-width:760px){ body::before{height:80px} }
-@media (max-width:600px){ body::before{height:74px} }
+@media (max-width:760px){ #left-column #drawer-title{height:80px !important} }
+@media (max-width:600px){ #left-column #drawer-title{height:74px !important} }

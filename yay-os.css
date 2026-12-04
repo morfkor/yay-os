@@ -3350,3 +3350,9 @@ body.yh_chat #chatroom #chat-messages{-webkit-mask:linear-gradient(to bottom,tra
    77 · No "{Yay OS}" eyebrow above page titles
    ========================================================== */
 #main-title h3::before{content:none !important;display:none !important}
+
+/* ==========================================================
+   78 · Vimeo (and other wrapped) embeds: 16:9 instead of the 150px iframe default
+   ========================================================== */
+.embed-wrapper{padding:0 !important;height:auto !important;max-width:100%}
+.embed-wrapper iframe{display:block;width:100% !important;height:auto !important;aspect-ratio:16/9;position:static !important}

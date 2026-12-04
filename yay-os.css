@@ -3141,17 +3141,29 @@ footer#bottom{scroll-margin-top:calc(868px + 100vh - 120px)}
   #thread .comment .comment-points .current-points{font-family:"YayNoAlpha","Doto",var(--ai-f) !important}
 }
 
-/* 68 · iOS 26 Safari colours the status-bar strip (Dynamic Island) from a real position:fixed element
-   touching the top edge; theme-color, sticky bars and pseudo-elements don't count. The forum's unused
-   mobile titlebar (#drawer-title, on every page) is re-used as that element: empty, fixed, bar colour,
-   below the frosted bar and click-through. */
-@media (max-width:1024px){
-  #left-column #drawer-title{
-    display:block !important;visibility:visible !important;position:fixed !important;top:0 !important;left:0 !important;right:0 !important;
-    width:auto !important;height:94px !important;min-height:0 !important;margin:0 !important;padding:0 !important;
-    border:0 !important;border-radius:0 !important;box-shadow:none !important;overflow:hidden !important;
-    background:var(--ai-glass) !important;z-index:39 !important;pointer-events:none !important;opacity:1 !important;transform:none !important}
-  #left-column #drawer-title > *{visibility:hidden !important}
+/* 68 · top bar
+   Phones (≤760px): the bar scrolls away with the page instead of sticking. iOS 26 Safari can't be made to
+   cover the strip behind the Dynamic Island from CSS, so nothing scrolls under a sticky bar there any more.
+   Desktop/tablet: slightly denser glass, and a soft shadow that fades in once the page is scrolled. */
+:root{--ai-glass:rgba(232,230,226,.93) !important;--ai-bar-shadow:0 10px 28px -8px rgba(17,17,17,.16)}
+:root:is([data-theme="dark"],[data-theme="black"],[data-theme="vaporwave"],[data-theme="gray"]){
+  --ai-glass:rgba(18,17,16,.9) !important;--ai-bar-shadow:0 10px 28px -6px rgba(0,0,0,.55)}
+@supports (animation-timeline:scroll()){
+  @keyframes aiBarShadow{from{box-shadow:0 0 0 0 transparent}to{box-shadow:var(--ai-bar-shadow)}}
+  #middle::before{animation:aiBarShadow linear both;animation-timeline:scroll(root);animation-range:0 64px}
 }
-@media (max-width:760px){ #left-column #drawer-title{height:80px !important} }
-@media (max-width:600px){ #left-column #drawer-title{height:74px !important} }
+@media (max-width:760px){
+  #middle::before{display:none !important}
+  #middle{position:relative}
+  #middle #header,#middle #search-title,#middle #buddy-list,#middle #special-threads,#middle #messaging,#middle #left-column .welcome{
+    position:relative !important;top:auto !important}
+}
+@media (max-width:600px){
+  /* overlays open where the bar is (top of the page), not pinned to the screen */
+  #middle #search-title{position:static !important}
+  #search-title:focus-within #search-box{position:absolute !important}
+  #search-title:focus-within .advanced-search-link{position:absolute !important}
+  /* an absolute grid child is placed in its grid area: span the whole bar row, sit 48px (bar + gap) below it */
+  #middle #buddy-list:is(:hover,:focus-within){position:absolute !important;grid-column:1 / -1 !important;grid-row:1 !important;
+    top:48px !important;left:0 !important;right:0 !important}
+}
